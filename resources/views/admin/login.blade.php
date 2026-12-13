@@ -93,7 +93,7 @@
                 </div>
 
                 <button type="submit" class="btn btn-success w-100 py-2 fw-semibold rounded-3">
-                    <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                    Login
                 </button>
             </form>
 

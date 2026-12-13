@@ -110,7 +110,7 @@
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
                     <button type="submit" class="btn btn-outline-light btn-sm w-100 rounded-2">
-                        <i class="bi bi-box-arrow-left me-1"></i> Logout
+                        Logout
                     </button>
                 </form>
             </div>
@@ -137,7 +137,7 @@
                 <form action="{{ route('logout') }}" method="POST" class="mt-3">
                     @csrf
                     <button type="submit" class="btn btn-outline-light btn-sm w-100">
-                        <i class="bi bi-box-arrow-left me-1"></i> Logout
+                        Logout
                     </button>
                 </form>
             </div>

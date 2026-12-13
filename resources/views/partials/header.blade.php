@@ -26,7 +26,7 @@
                         </a>
                     @else
                         <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm fw-semibold px-3 rounded-pill">
-                            <i class="bi bi-box-arrow-in-right me-1"></i> Login Admin
+                            Login Admin
                         </a>
                     @endauth
                 </li>

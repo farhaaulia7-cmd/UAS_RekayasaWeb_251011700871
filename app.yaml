@@ -1,5 +1,5 @@
 kind: wasmer.io/App.v0
-name: pustaka-digital-251011700871
+name: uas-rekayasaweb-251011700871
 package: .
 debug: false
 
@@ -7,6 +7,9 @@ env:
   APP_NAME: "Pustaka Digital"
   APP_ENV: "production"
   APP_DEBUG: "false"
+  SESSION_DRIVER: "cookie"
+  CACHE_STORE: "file"
+  LOG_CHANNEL: "stderr"
 
 capabilities:
   database:

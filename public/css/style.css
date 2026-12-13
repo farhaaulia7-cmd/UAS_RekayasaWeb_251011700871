@@ -1,0 +1,132 @@
+/* Pengaturan halaman */
+body {
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    background-color: #f8faf9;
+    color: #1f2937;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #166534;
+    padding: 12px 0;
+}
+
+.navbar-brand,
+.navbar-brand:hover {
+    color: #ffffff;
+    font-size: 20px;
+}
+
+.brand-icon {
+    width: 34px;
+    height: 34px;
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 1.05rem;
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.88);
+    padding: 8px 12px !important;
+    border-radius: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #166534 0%, #15803d 55%, #0f766e 100%);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section h1,
+.hero-section .text-highlight {
+    color: #ffffff;
+}
+
+.hero-wave {
+    line-height: 0;
+    margin-top: -1px;
+}
+
+/* Headings & Buttons */
+.text-brand {
+    color: #166534;
+}
+
+.btn-success {
+    background-color: #166534;
+    border-color: #166534;
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    background-color: #14532d;
+    border-color: #14532d;
+}
+
+.btn-outline-success {
+    color: #166534;
+    border-color: #166534;
+}
+
+.btn-outline-success:hover {
+    background-color: #166534;
+    border-color: #166534;
+    color: #ffffff;
+}
+
+/* Card Buku */
+.book-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background-color: #ffffff;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(22, 101, 52, 0.1);
+}
+
+.book-cover-wrapper {
+    background-color: #f1f5f3;
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    overflow: hidden;
+}
+
+.gambar-buku {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.stat-card {
+    border: 1px solid #e2ece6;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+/* Footer */
+footer {
+    background-color: #166534;
+    color: #ffffff;
+    padding: 18px 0;
+}

@@ -1,0 +1,117 @@
+/* Pengaturan halaman admin */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #333333;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar admin */
+.navbar {
+    background-color: #166534;
+    padding: 15px 0;
+}
+
+.navbar-brand,
+.navbar-brand:hover {
+    color: white;
+    font-size: 20px;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-menu a:hover {
+    text-decoration: underline;
+}
+
+.nav-menu form {
+    margin: 0;
+}
+
+/* Konten utama */
+main {
+    flex: 1;
+}
+
+h1, h2, h3 {
+    color: #166534;
+}
+
+/* Tombol */
+.btn-success {
+    background-color: #166534;
+    border-color: #166534;
+}
+
+.btn-success:hover {
+    background-color: #14532d;
+    border-color: #14532d;
+}
+
+/* Card */
+.card {
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+}
+
+/* Tabel */
+.table th {
+    background-color: #166534;
+    color: white;
+    vertical-align: middle;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Gambar pada tabel */
+.gambar-tabel {
+    width: 70px;
+    height: 90px;
+    object-fit: contain;
+}
+
+/* Form */
+.form-control:focus {
+    border-color: #166534;
+    box-shadow: none;
+}
+
+/* Login */
+.login-box {
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 25px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+}
+
+/* Footer */
+footer {
+    background-color: #166534;
+    color: white;
+    padding: 15px 0;
+}
+
+/* Responsif */
+@media (max-width: 576px) {
+    .nav-menu {
+        width: 100%;
+        gap: 15px;
+        margin-top: 10px;
+    }
+}

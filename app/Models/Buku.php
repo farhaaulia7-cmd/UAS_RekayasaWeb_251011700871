@@ -12,10 +12,15 @@ class Buku extends Model
 
     protected $fillable = [
         'gambar',
+        'gambar_data',
         'judul_buku',
         'penulis',
         'penerbit',
         'tahun_terbit',
+    ];
+
+    protected $hidden = [
+        'gambar_data',
     ];
 
     public function getKodeBukuAttribute(): string
@@ -25,12 +30,16 @@ class Buku extends Model
 
     public function getGambarUrlAttribute(): string
     {
-        if (!$this->gambar) {
+        if (! $this->gambar) {
             return asset('images/default-cover.svg');
         }
 
         if (str_starts_with($this->gambar, 'http://') || str_starts_with($this->gambar, 'https://')) {
             return $this->gambar;
+        }
+
+        if ($this->gambar_data) {
+            return route('buku.gambar', ['id' => $this->id_buku, 'v' => $this->updated_at?->timestamp ?? 1]);
         }
 
         return asset('storage/' . $this->gambar);

@@ -28,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         try {
-            if (! Schema::hasTable('users') || ! Schema::hasTable('buku')) {
+            if (! Schema::hasTable('users') || ! Schema::hasTable('buku') || ! Schema::hasColumn('buku', 'gambar_data')) {
                 Artisan::call('migrate', ['--force' => true]);
 
                 if (Schema::hasTable('users') && User::count() === 0) {

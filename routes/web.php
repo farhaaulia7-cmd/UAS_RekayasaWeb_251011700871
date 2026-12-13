@@ -8,6 +8,7 @@ use App\Http\Controllers\DashboardController;
 Route::get('/', [BukuController::class, 'beranda'])->name('beranda');
 Route::get('/koleksi', [BukuController::class, 'koleksi'])->name('koleksi');
 Route::get('/koleksi/{id}', [BukuController::class, 'show'])->name('koleksi.detail');
+Route::get('/media/buku/{id}', [BukuController::class, 'gambar'])->name('buku.gambar');
 Route::get('/tentang', function () {
     return view('page.tentang');
 })->name('tentang');

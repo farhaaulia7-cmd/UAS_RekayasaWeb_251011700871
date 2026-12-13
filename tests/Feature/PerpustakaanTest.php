@@ -99,6 +99,9 @@ class PerpustakaanTest extends TestCase
         $buku = Buku::firstOrFail();
         $this->assertSame('Pemrograman Web Lanjut', $buku->judul_buku);
         Storage::disk('public')->assertExists($buku->gambar);
+        $this->get('/media/buku/' . $buku->id_buku)
+            ->assertStatus(200)
+            ->assertHeader('Content-Type', 'image/png');
 
         // Read admin index & detail
         $this->get('/admin/buku')->assertStatus(200)->assertSee('Pemrograman Web Lanjut');

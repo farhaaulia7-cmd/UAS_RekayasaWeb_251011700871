@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Buku;
 use App\Services\BukuPdfExporter;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Throwable;
 
 class BukuController extends Controller
 {
@@ -60,7 +62,9 @@ class BukuController extends Controller
     {
         $validated = $request->validate($this->rules(true), $this->messages());
 
-        $validated['gambar'] = $request->file('gambar')->store('buku', 'public');
+        $stored = $this->storeUploadedImage($request->file('gambar'));
+        $validated['gambar'] = $stored['path'];
+        $validated['gambar_data'] = $stored['data'];
 
         Buku::create($validated);
 
@@ -103,11 +107,12 @@ class BukuController extends Controller
         ];
 
         if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->store('buku', 'public');
+            $oldPath = $buku->gambar;
+            $stored = $this->storeUploadedImage($request->file('gambar'));
+            $data['gambar'] = $stored['path'];
+            $data['gambar_data'] = $stored['data'];
 
-            if ($buku->gambar && Storage::disk('public')->exists($buku->gambar)) {
-                Storage::disk('public')->delete($buku->gambar);
-            }
+            $this->deleteStoredImage($oldPath);
         }
 
         $buku->update($data);
@@ -121,14 +126,39 @@ class BukuController extends Controller
     {
         $buku = Buku::findOrFail($id);
 
-        if ($buku->gambar && Storage::disk('public')->exists($buku->gambar)) {
-            Storage::disk('public')->delete($buku->gambar);
-        }
+        $this->deleteStoredImage($buku->gambar);
 
         $buku->delete();
 
         return redirect()->route('buku.index')
             ->with('success', 'Data buku berhasil dihapus.');
+    }
+
+    // Menampilkan gambar sampul buku dari storage atau database
+    public function gambar($id)
+    {
+        $buku = Buku::findOrFail($id);
+
+        if ($buku->gambar_data && preg_match('/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/', $buku->gambar_data, $matches)) {
+            $binary = base64_decode($matches[2], true);
+            if ($binary !== false) {
+                return response($binary, 200, [
+                    'Content-Type' => $matches[1],
+                    'Content-Length' => strlen($binary),
+                    'Cache-Control' => 'public, max-age=86400',
+                ]);
+            }
+        }
+
+        if ($buku->gambar) {
+            $base = realpath(storage_path('app/public'));
+            $target = $base ? realpath($base . DIRECTORY_SEPARATOR . ltrim($buku->gambar, '/\\')) : false;
+            if ($base && $target && str_starts_with($target, $base . DIRECTORY_SEPARATOR) && is_file($target)) {
+                return response()->file($target);
+            }
+        }
+
+        return response()->file(public_path('images/default-cover.svg'));
     }
 
     // Export laporan data buku ke PDF
@@ -196,5 +226,45 @@ class BukuController extends Controller
             'tahun_terbit.min' => 'Tahun terbit minimal tahun 1901.',
             'tahun_terbit.max' => 'Tahun terbit tidak boleh melebihi tahun ' . date('Y') . '.',
         ];
+    }
+
+    /**
+     * Simpan gambar ke disk public (jika writable) dan encode base64 untuk fallback database.
+     *
+     * @return array{path: string, data: string|null}
+     */
+    private function storeUploadedImage(UploadedFile $file): array
+    {
+        $path = 'buku/' . $file->hashName();
+        $binary = file_get_contents($file->getRealPath());
+        $mime = $file->getMimeType() ?: 'image/jpeg';
+
+        try {
+            if ($binary !== false) {
+                Storage::disk('public')->put($path, $binary);
+            }
+        } catch (Throwable) {
+            // Pada environment serverless/WASI yang read-only, gambar tetap aman tersimpan di kolom gambar_data.
+        }
+
+        return [
+            'path' => $path,
+            'data' => $binary !== false ? 'data:' . $mime . ';base64,' . base64_encode($binary) : null,
+        ];
+    }
+
+    private function deleteStoredImage(?string $path): void
+    {
+        if (! $path) {
+            return;
+        }
+
+        try {
+            if (Storage::disk('public')->exists($path)) {
+                Storage::disk('public')->delete($path);
+            }
+        } catch (Throwable) {
+            // Abaikan error filesystem pada environment read-only.
+        }
     }
 }

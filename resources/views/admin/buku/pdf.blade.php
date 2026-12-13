@@ -57,7 +57,7 @@
 <body>
     <div class="header">
         <h2>LAPORAN DATA BUKU PERPUSTAKAAN</h2>
-        <p>Pustaka Digital &mdash; Sistem Informasi S-1 Universitas Pamulang (NIM: 251011700871) | Total: {{ $buku->count() }} Buku</p>
+        <p>Pustaka Digital - Sistem Informasi | Total: {{ $buku->count() }} Buku</p>
     </div>
 
     <table>

@@ -6,22 +6,16 @@
 
 @section('content')
 <div class="card border-0 shadow-sm rounded-3 mb-4">
-    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
-        <div>
-            <h5 class="fw-bold mb-1">Selamat Datang, {{ Auth::user()->username }}!</h5>
-            <p class="text-muted small mb-0">Kelola data buku perpustakaan, tambah koleksi baru, atau ekspor laporan ke PDF.</p>
-        </div>
-        <div class="d-flex flex-wrap gap-2">
-            <a href="{{ route('buku.create') }}" class="btn btn-success btn-sm px-3">
-                <i class="bi bi-plus-circle me-1"></i> Tambah Buku
-            </a>
-            <a href="{{ route('buku.index') }}" class="btn btn-outline-success btn-sm px-3">
-                <i class="bi bi-table me-1"></i> Kelola Data Buku
-            </a>
-            <a href="{{ route('buku.export-pdf', ['download' => 1]) }}" class="btn btn-danger btn-sm px-3">
-                <i class="bi bi-file-earmark-pdf me-1"></i> Export PDF
-            </a>
-        </div>
+    <div class="card-body d-flex flex-wrap align-items-center gap-2">
+        <a href="{{ route('buku.create') }}" class="btn btn-success btn-sm px-3">
+            <i class="bi bi-plus-circle me-1"></i> Tambah Buku
+        </a>
+        <a href="{{ route('buku.index') }}" class="btn btn-outline-success btn-sm px-3">
+            <i class="bi bi-table me-1"></i> Kelola Data Buku
+        </a>
+        <a href="{{ route('buku.export-pdf', ['download' => 1]) }}" class="btn btn-danger btn-sm px-3">
+            <i class="bi bi-file-earmark-pdf me-1"></i> Export PDF
+        </a>
     </div>
 </div>
 

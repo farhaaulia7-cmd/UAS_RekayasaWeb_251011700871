@@ -85,14 +85,9 @@
         <!-- Sidebar Desktop -->
         <aside class="sidebar">
             <div class="sidebar-brand">
-                <a href="{{ route('admin.dashboard') }}" class="text-white text-decoration-none d-flex align-items-center gap-2">
-                    <span class="d-inline-flex align-items-center justify-content-center rounded-2 bg-white bg-opacity-25" style="width: 36px; height: 36px;">
-                        <i class="bi bi-book-half"></i>
-                    </span>
-                    <div>
-                        <div class="fw-bold lh-sm">Pustaka Digital</div>
-                        <small class="opacity-75" style="font-size: 0.72rem;">SI UNPAM &bull; Admin</small>
-                    </div>
+                <a href="{{ route('admin.dashboard') }}" class="text-white text-decoration-none d-block">
+                    <div class="fw-bold lh-sm">Pustaka Digital</div>
+                    <small class="opacity-75" style="font-size: 0.72rem;">SI UNPAM &bull; Admin</small>
                 </a>
             </div>
 
@@ -124,7 +119,7 @@
         <!-- Offcanvas Sidebar Mobile -->
         <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="mobileSidebar" style="background-color: #14532d; width: 260px;">
             <div class="offcanvas-header border-bottom border-white border-opacity-10">
-                <h5 class="offcanvas-title fw-bold"><i class="bi bi-book-half me-2"></i>Pustaka Digital</h5>
+                <h5 class="offcanvas-title fw-bold">Pustaka Digital</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
             </div>
             <div class="offcanvas-body d-flex flex-column p-3">

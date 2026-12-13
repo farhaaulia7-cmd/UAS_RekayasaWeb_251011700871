@@ -63,9 +63,6 @@
                         <a href="{{ route('koleksi') }}" class="btn btn-outline-success rounded-pill px-4">
                             <i class="bi bi-arrow-left me-1"></i> Kembali ke Koleksi
                         </a>
-                        <a href="{{ route('beranda') }}" class="btn btn-light border rounded-pill px-4">
-                            Beranda
-                        </a>
                     </div>
                 </div>
             </div>

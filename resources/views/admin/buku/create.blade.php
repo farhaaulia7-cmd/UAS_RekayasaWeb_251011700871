@@ -36,7 +36,7 @@
                                id="judul_buku"
                                value="{{ old('judul_buku') }}"
                                class="form-control @error('judul_buku') is-invalid @enderror"
-                               placeholder="Contoh: Rekayasa Web Modern dengan Laravel 12"
+                               placeholder="Judul Buku"
                                required>
                         @error('judul_buku')
                             <div class="invalid-feedback">{{ $message }}</div>

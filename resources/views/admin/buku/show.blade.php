@@ -2,7 +2,6 @@
 
 @section('title', 'Detail Buku - Admin')
 @section('page-title', 'Detail Data Buku')
-@section('breadcrumb', 'Home / Data Buku / Detail')
 
 @section('content')
 <div class="card border-0 shadow-sm rounded-3">

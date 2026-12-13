@@ -2,7 +2,6 @@
 
 @section('title', 'Tambah Data Buku - Admin')
 @section('page-title', 'Tambah Data Buku')
-@section('breadcrumb', 'Home / Data Buku / Tambah')
 
 @section('content')
 <div class="row justify-content-center">

@@ -2,7 +2,6 @@
 
 @section('title', 'Data Buku Perpustakaan - Admin')
 @section('page-title', 'Data Buku Perpustakaan')
-@section('breadcrumb', 'Home / Data Buku')
 
 @section('content')
 @if (session('success'))

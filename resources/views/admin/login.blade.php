@@ -41,9 +41,6 @@
     <div class="card login-card overflow-hidden">
         <div class="card-body p-4 p-sm-5">
             <div class="text-center mb-4">
-                <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success-subtle text-success mb-3" style="width: 58px; height: 58px; font-size: 1.6rem;">
-                    <i class="bi bi-book-half"></i>
-                </div>
                 <h1 class="h4 fw-bold text-success mb-1">Login Admin</h1>
                 <p class="text-muted small mb-0">Masuk untuk mengelola Data Buku Perpustakaan</p>
             </div>

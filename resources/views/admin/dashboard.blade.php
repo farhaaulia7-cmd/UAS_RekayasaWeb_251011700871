@@ -10,9 +10,6 @@
         <a href="{{ route('buku.create') }}" class="btn btn-success btn-sm px-3">
             <i class="bi bi-plus-circle me-1"></i> Tambah Buku
         </a>
-        <a href="{{ route('buku.index') }}" class="btn btn-outline-success btn-sm px-3">
-            <i class="bi bi-table me-1"></i> Kelola Data Buku
-        </a>
         <a href="{{ route('buku.export-pdf', ['download' => 1]) }}" class="btn btn-danger btn-sm px-3">
             <i class="bi bi-file-earmark-pdf me-1"></i> Export PDF
         </a>

@@ -5,9 +5,7 @@
 @section('content')
 <div class="container py-5">
     <div class="mb-4">
-        <span class="text-uppercase small fw-bold text-success">Katalog Lengkap</span>
-        <h1 class="h2 fw-bold text-brand mb-1">Koleksi Buku Perpustakaan</h1>
-        <p class="text-muted mb-0">Menampilkan {{ $buku->count() }} buku tersedia di perpustakaan.</p>
+        <h1 class="h2 fw-bold text-brand mb-0">Koleksi Buku Perpustakaan</h1>
     </div>
 
     @if ($buku->isEmpty())
@@ -34,8 +32,8 @@
                             </div>
                             <h5 class="card-title fw-bold mb-2">{{ $item->judul_buku }}</h5>
                             <ul class="list-unstyled small text-muted mb-3">
-                                <li class="mb-1"><i class="bi bi-person me-1"></i> <strong>Penulis:</strong> {{ $item->penulis }}</li>
-                                <li><i class="bi bi-building me-1"></i> <strong>Penerbit:</strong> {{ $item->penerbit }}</li>
+                                <li class="mb-1"><strong>Penulis:</strong> {{ $item->penulis }}</li>
+                                <li><strong>Penerbit:</strong> {{ $item->penerbit }}</li>
                             </ul>
                             <div class="mt-auto">
                                 <a href="{{ route('koleksi.detail', $item->id_buku) }}" class="btn btn-success w-100 rounded-pill btn-sm py-2">

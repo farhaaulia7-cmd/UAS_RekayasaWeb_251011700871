@@ -103,16 +103,15 @@
                     <a href="{{ route('beranda') }}" class="nav-link" target="_blank">
                         <i class="bi bi-globe"></i> Lihat Website
                     </a>
+                    <div class="px-3 mt-2">
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-light btn-sm w-100 rounded-2">
+                                Logout
+                            </button>
+                        </form>
+                    </div>
                 </nav>
-            </div>
-
-            <div class="p-3 border-top border-white border-opacity-10">
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn-outline-light btn-sm w-100 rounded-2">
-                        Logout
-                    </button>
-                </form>
             </div>
         </aside>
 
@@ -123,7 +122,7 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
             </div>
             <div class="offcanvas-body d-flex flex-column p-3">
-                <nav class="nav flex-column gap-1 flex-grow-1">
+                <nav class="nav flex-column gap-1">
                     <a href="{{ route('admin.dashboard') }}" class="nav-link text-white rounded-2 {{ request()->routeIs('admin.dashboard') ? 'bg-white bg-opacity-25 fw-semibold' : '' }}">
                         <i class="bi bi-speedometer2 me-2"></i> Dashboard
                     </a>
@@ -133,13 +132,13 @@
                     <a href="{{ route('beranda') }}" class="nav-link text-white rounded-2" target="_blank">
                         <i class="bi bi-globe me-2"></i> Lihat Website
                     </a>
+                    <form action="{{ route('logout') }}" method="POST" class="mt-2">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-light btn-sm w-100">
+                            Logout
+                        </button>
+                    </form>
                 </nav>
-                <form action="{{ route('logout') }}" method="POST" class="mt-3">
-                    @csrf
-                    <button type="submit" class="btn btn-outline-light btn-sm w-100">
-                        Logout
-                    </button>
-                </form>
             </div>
         </div>
 
@@ -168,9 +167,8 @@
                 @yield('content')
             </main>
 
-            <footer class="bg-white border-top px-4 py-3 small text-muted d-flex flex-column flex-sm-row justify-content-between gap-1">
+            <footer class="bg-white border-top px-4 py-3 small text-muted text-center">
                 <span>&copy; {{ date('Y') }} Prodi Sistem Informasi &bull; Pustaka Digital</span>
-                <span>Universitas Pamulang (NIM: 251011700871)</span>
             </footer>
         </div>
     </div>

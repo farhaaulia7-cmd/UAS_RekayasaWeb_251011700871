@@ -59,10 +59,10 @@
                             </div>
                             <h5 class="card-title fw-bold mb-2">{{ $item->judul_buku }}</h5>
                             <p class="card-text text-muted small mb-1">
-                                <i class="bi bi-person me-1"></i> {{ $item->penulis }}
+                                <strong>Penulis:</strong> {{ $item->penulis }}
                             </p>
                             <p class="card-text text-muted small mb-3">
-                                <i class="bi bi-building me-1"></i> {{ $item->penerbit }}
+                                <strong>Penerbit:</strong> {{ $item->penerbit }}
                             </p>
                             <div class="mt-auto">
                                 <a href="{{ route('koleksi.detail', $item->id_buku) }}" class="btn btn-success w-100 rounded-pill btn-sm py-2">

@@ -24,7 +24,6 @@
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div>
                 <h5 class="fw-bold mb-0 text-dark">Daftar Data Buku</h5>
-                <small class="text-muted">Kelola seluruh data buku perpustakaan (Create, Read, Update, Delete &amp; Export PDF)</small>
             </div>
             <div class="d-flex flex-wrap gap-2">
                 <a href="{{ route('buku.create') }}" class="btn btn-success btn-sm px-3">
@@ -105,6 +104,7 @@
 <script>
     $(document).ready(function () {
         $('#tabelBuku').DataTable({
+            searching: false,
             language: {
                 search: "Cari:",
                 lengthMenu: "Tampilkan _MENU_ data",

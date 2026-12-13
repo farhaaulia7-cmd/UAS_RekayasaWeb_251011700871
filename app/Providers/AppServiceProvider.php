@@ -2,7 +2,11 @@
 
 namespace App\Providers;
 
+use App\Models\User;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
+use Throwable;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +23,20 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        if ($this->app->runningInConsole() || $this->app->runningUnitTests()) {
+            return;
+        }
+
+        try {
+            if (! Schema::hasTable('users') || ! Schema::hasTable('buku')) {
+                Artisan::call('migrate', ['--force' => true]);
+
+                if (Schema::hasTable('users') && User::count() === 0) {
+                    Artisan::call('db:seed', ['--force' => true]);
+                }
+            }
+        } catch (Throwable) {
+            // Biarkan request berlanjut agar error koneksi DB tetap tercatat di log.
+        }
     }
 }

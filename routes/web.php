@@ -21,3 +21,15 @@ Route::prefix('admin')->middleware('auth')->group(function () {
     Route::resource('buku', BukuController::class);
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 });
+
+Route::get('/storage/{path}', function (string $path) {
+    $base = realpath(storage_path('app/public'));
+    $target = $base ? realpath($base . DIRECTORY_SEPARATOR . ltrim($path, '/\\')) : false;
+
+    abort_unless(
+        $base && $target && str_starts_with($target, $base . DIRECTORY_SEPARATOR) && is_file($target),
+        404
+    );
+
+    return response()->file($target);
+})->where('path', '.*');

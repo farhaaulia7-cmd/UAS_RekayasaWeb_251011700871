@@ -87,7 +87,6 @@
             <div class="sidebar-brand">
                 <a href="{{ route('admin.dashboard') }}" class="text-white text-decoration-none d-block">
                     <div class="fw-bold lh-sm">Pustaka Digital</div>
-                    <small class="opacity-75" style="font-size: 0.72rem;">SI UNPAM &bull; Admin</small>
                 </a>
             </div>
 
@@ -95,13 +94,13 @@
                 <div class="px-4 pb-1 text-uppercase opacity-50" style="font-size: 0.7rem; letter-spacing: 0.08em;">Menu Utama</div>
                 <nav class="nav flex-column">
                     <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                        <i class="bi bi-speedometer2"></i> Dashboard
+                        Dashboard
                     </a>
                     <a href="{{ route('buku.index') }}" class="nav-link {{ request()->routeIs('buku.*') ? 'active' : '' }}">
-                        <i class="bi bi-journal-text"></i> Data Buku
+                        Data Buku
                     </a>
                     <a href="{{ route('beranda') }}" class="nav-link" target="_blank">
-                        <i class="bi bi-globe"></i> Lihat Website
+                        Lihat Website
                     </a>
                     <div class="px-3 mt-2">
                         <form action="{{ route('logout') }}" method="POST">
@@ -124,13 +123,13 @@
             <div class="offcanvas-body d-flex flex-column p-3">
                 <nav class="nav flex-column gap-1">
                     <a href="{{ route('admin.dashboard') }}" class="nav-link text-white rounded-2 {{ request()->routeIs('admin.dashboard') ? 'bg-white bg-opacity-25 fw-semibold' : '' }}">
-                        <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                        Dashboard
                     </a>
                     <a href="{{ route('buku.index') }}" class="nav-link text-white rounded-2 {{ request()->routeIs('buku.*') ? 'bg-white bg-opacity-25 fw-semibold' : '' }}">
-                        <i class="bi bi-journal-text me-2"></i> Data Buku
+                        Data Buku
                     </a>
                     <a href="{{ route('beranda') }}" class="nav-link text-white rounded-2" target="_blank">
-                        <i class="bi bi-globe me-2"></i> Lihat Website
+                        Lihat Website
                     </a>
                     <form action="{{ route('logout') }}" method="POST" class="mt-2">
                         @csrf

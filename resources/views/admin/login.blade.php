@@ -52,41 +52,49 @@
                 </div>
             @endif
 
-            <form action="{{ route('login.proses') }}" method="POST" novalidate>
-                @csrf
+<form action="{{ route('login.proses') }}" method="POST" novalidate>
+    @csrf
 
-                <div class="mb-3">
-                    <label for="username" class="form-label fw-semibold small">Username</label>
-                    <div class="input-group">
-                        <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
-                        <input type="text"
-                               name="username"
-                               id="username"
-                               value="{{ old('username') }}"
-                               class="form-control @error('username') is-invalid @enderror"
-                               placeholder="Masukkan username"
-                               autofocus
-                               required>
-                        @error('username')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-                </div>
+    <div class="mb-3">
+        <label for="username" class="form-label fw-semibold small">
+            Username
+        </label>
 
-                <div class="mb-4">
-                    <label for="password" class="form-label fw-semibold small">Password</label>
-                    <div class="input-group">
-                        <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
-                        <input type="password"
-                               name="password"
-                               id="password"
-                               class="form-control @error('password') is-invalid @enderror"
-                               placeholder="Masukkan password"
-                               required>
-                        @error('password')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
+        <input type="text"
+               name="username"
+               id="username"
+               value="{{ old('username') }}"
+               class="form-control @error('username') is-invalid @enderror"
+               placeholder="Masukkan username"
+               autofocus
+               required>
+
+        @error('username')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
+
+    <div class="mb-4">
+        <label for="password" class="form-label fw-semibold small">
+            Password
+        </label>
+
+        <input type="password"
+               name="password"
+               id="password"
+               class="form-control @error('password') is-invalid @enderror"
+               placeholder="Masukkan password"
+               required>
+
+        @error('password')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
+
+    <button type="submit" class="btn btn-success w-100 py-2 fw-semibold rounded-3">
+        Login
+    </button>
+</form>                    </div>
                 </div>
 
                 <button type="submit" class="btn btn-success w-100 py-2 fw-semibold rounded-3">
@@ -100,7 +108,6 @@
                 <a href="{{ route('beranda') }}" class="text-decoration-none text-success fw-semibold">
                     <i class="bi bi-arrow-left me-1"></i> Halaman Publik
                 </a>
-                <span>Rekayasa Web | SI UNPAM</span>
             </div>
         </div>
     </div>

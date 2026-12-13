@@ -2,7 +2,6 @@
 
 @section('title', 'Dashboard Admin - Pustaka Digital')
 @section('page-title', 'Dashboard')
-@section('breadcrumb', 'Home / Dashboard')
 
 @section('content')
 <div class="card border-0 shadow-sm rounded-3 mb-4">

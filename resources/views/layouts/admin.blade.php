@@ -82,7 +82,6 @@
 </head>
 <body>
     <div class="admin-wrapper">
-        <!-- Sidebar Desktop -->
         <aside class="sidebar">
             <div class="sidebar-brand">
                 <a href="{{ route('admin.dashboard') }}" class="text-white text-decoration-none d-block">

@@ -30,16 +30,8 @@
                             <td>Senin &ndash; Sabtu, 08.00 &ndash; 17.00 WIB</td>
                         </tr>
                         <tr class="border-bottom">
-                            <th class="text-muted ps-0">Layanan Utama</th>
-                            <td>Pencarian Katalog, Baca di Tempat, &amp; Peminjaman Buku</td>
-                        </tr>
-                        <tr class="border-bottom">
                             <th class="text-muted ps-0">Jenis Koleksi</th>
-                            <td>Buku Referensi, Teknologi Informasi, Sains, &amp; Literatur Umum</td>
-                        </tr>
-                        <tr class="border-bottom">
-                            <th class="text-muted ps-0">Akses Katalog</th>
-                            <td>Terbuka secara online untuk pengunjung &amp; anggota</td>
+                            <td>Buku Cerita Rakyat</td>
                         </tr>
                         <tr>
                             <th class="text-muted ps-0">Email Layanan</th>

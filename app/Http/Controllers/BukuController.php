@@ -38,7 +38,7 @@ class BukuController extends Controller
             });
         }
 
-        $buku = $query->get();
+        $buku = $query->paginate(3)->withQueryString();
 
         return view('page.koleksi', compact('buku'));
     }

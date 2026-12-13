@@ -124,6 +124,22 @@ body {
     background: #ffffff;
 }
 
+/* Pagination */
+.pagination .page-link {
+    color: #166534;
+}
+
+.pagination .page-link:hover {
+    color: #14532d;
+    background-color: #ecfdf5;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #166534;
+    border-color: #166534;
+    color: #ffffff;
+}
+
 /* Footer */
 footer {
     background-color: #166534;

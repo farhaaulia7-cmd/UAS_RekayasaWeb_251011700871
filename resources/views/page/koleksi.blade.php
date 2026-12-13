@@ -45,6 +45,12 @@
                 </div>
             @endforeach
         </div>
+
+        @if ($buku->hasPages())
+            <div class="d-flex justify-content-center mt-5">
+                {{ $buku->onEachSide(1)->links() }}
+            </div>
+        @endif
     @endif
 </div>
 @endsection

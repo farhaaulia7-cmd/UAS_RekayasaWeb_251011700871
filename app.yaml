@@ -1,0 +1,13 @@
+kind: wasmer.io/App.v0
+name: pustaka-digital-251011700871
+package: .
+debug: false
+
+env:
+  APP_NAME: "Pustaka Digital"
+  APP_ENV: "production"
+  APP_DEBUG: "false"
+
+capabilities:
+  database:
+    engine: mysql

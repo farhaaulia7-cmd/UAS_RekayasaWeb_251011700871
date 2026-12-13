@@ -36,7 +36,7 @@ class PerpustakaanTest extends TestCase
         $this->get('/')->assertStatus(200)->assertSee('Belajar Laravel 12');
         $this->get('/koleksi')->assertStatus(200)->assertSee('Belajar Laravel 12');
         $this->get('/koleksi/' . $buku->id_buku)->assertStatus(200)->assertSee('UNPAM Press');
-        $this->get('/tentang')->assertStatus(200)->assertSee('251011700871');
+        $this->get('/tentang')->assertStatus(200)->assertSee('Informasi Perpustakaan');
     }
 
     public function test_admin_routes_require_authentication(): void

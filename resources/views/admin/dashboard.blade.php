@@ -5,61 +5,6 @@
 @section('breadcrumb', 'Home / Dashboard')
 
 @section('content')
-<div class="row g-3 mb-4">
-    <div class="col-sm-6 col-xl-3">
-        <div class="card border-0 shadow-sm rounded-3 h-100">
-            <div class="card-body d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-muted small">Total Data Buku</div>
-                    <div class="fs-3 fw-bold text-success">{{ $jumlahBuku }}</div>
-                </div>
-                <div class="rounded-3 bg-success-subtle text-success p-3 fs-4">
-                    <i class="bi bi-book"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-sm-6 col-xl-3">
-        <div class="card border-0 shadow-sm rounded-3 h-100">
-            <div class="card-body d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-muted small">Jumlah Penulis</div>
-                    <div class="fs-3 fw-bold text-primary">{{ $jumlahPenulis }}</div>
-                </div>
-                <div class="rounded-3 bg-primary-subtle text-primary p-3 fs-4">
-                    <i class="bi bi-pen"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-sm-6 col-xl-3">
-        <div class="card border-0 shadow-sm rounded-3 h-100">
-            <div class="card-body d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-muted small">Jumlah Penerbit</div>
-                    <div class="fs-3 fw-bold text-warning">{{ $jumlahPenerbit }}</div>
-                </div>
-                <div class="rounded-3 bg-warning-subtle text-warning p-3 fs-4">
-                    <i class="bi bi-building"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-sm-6 col-xl-3">
-        <div class="card border-0 shadow-sm rounded-3 h-100">
-            <div class="card-body d-flex align-items-center justify-content-between">
-                <div>
-                    <div class="text-muted small">Tahun Terbit Terbaru</div>
-                    <div class="fs-3 fw-bold text-info">{{ $tahunTerbaru ?? '-' }}</div>
-                </div>
-                <div class="rounded-3 bg-info-subtle text-info p-3 fs-4">
-                    <i class="bi bi-calendar-event"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
 <div class="card border-0 shadow-sm rounded-3 mb-4">
     <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>

@@ -4,14 +4,6 @@
 
 @section('content')
 <div class="container py-5">
-    <nav aria-label="breadcrumb" class="mb-4">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('beranda') }}" class="text-success text-decoration-none">Beranda</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('koleksi') }}" class="text-success text-decoration-none">Koleksi Buku</a></li>
-            <li class="breadcrumb-item active" aria-current="page">{{ $buku->kode_buku }}</li>
-        </ol>
-    </nav>
-
     <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
         <div class="row g-0">
             <div class="col-md-4 bg-light d-flex align-items-center justify-content-center p-4">

@@ -149,7 +149,6 @@
                     </button>
                     <div>
                         <h1 class="h5 fw-bold mb-0 text-dark">@yield('page-title', 'Dashboard')</h1>
-                        <small class="text-muted">@yield('breadcrumb', 'Admin / Panel')</small>
                     </div>
                 </div>
 
